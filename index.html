@@ -2,8 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3-Day Full Body — Training Log</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gym Tracker</title>
+<meta name="description" content="Guided 3-day full-body training log with exercise pictures, rest timer and progress tracking.">
+
+<!-- Phone app behaviour -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gym">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,21 +25,48 @@
 </head>
 <body>
 
-<div class="app">
-  <header class="app-header">
-    <span class="eyebrow" id="today-date"></span>
-    <h1 class="program-name" id="program-name"></h1>
-    <p class="program-subtitle" id="program-subtitle"></p>
+<main id="view" class="app" tabindex="-1"></main>
 
-    <nav class="tabs" id="tabs"></nav>
-  </header>
-
-  <div class="tab-panel-wrap">
-    <div id="panels"></div>
+<!-- Rest timer (floats above the tab bar) -->
+<div id="rest" class="rest" role="status" aria-live="polite">
+  <div class="rest-fill" id="rest-fill"></div>
+  <div class="rest-inner">
+    <div class="rest-text">
+      <span id="rest-time" class="rest-time">0:00</span>
+      <span id="rest-label" class="rest-label">Rest</span>
+    </div>
+    <div class="rest-btns">
+      <button data-act="rest-minus" aria-label="15 seconds less">−15</button>
+      <button data-act="rest-plus" aria-label="15 seconds more">+15</button>
+      <button data-act="rest-skip" class="rest-skip">Skip</button>
+    </div>
   </div>
 </div>
 
+<!-- Bottom sheet -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true">
+    <button class="sheet-close icon-btn" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<nav class="nav" aria-label="Main">
+  <a href="#/" data-tab="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></a>
+  <a href="#/train" data-tab="train" class="nav-train"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Train</span></a>
+  <a href="#/library" data-tab="library"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Exercises</span></a>
+  <a href="#/progress" data-tab="progress"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span>Progress</span></a>
+  <a href="#/guide" data-tab="guide"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guide</span></a>
+</nav>
+
+<noscript><p style="padding:24px">This app needs JavaScript turned on.</p></noscript>
+
 <script src="data.js"></script>
+<script src="library.js"></script>
+<script src="illustrations.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

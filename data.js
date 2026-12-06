@@ -10,6 +10,10 @@
    an existing { ... } block inside an "exercises" array and
    edit it.
 
+   lib: "..." links an exercise to its how-to page, pictures and
+   swaps in library.js. If you add a new exercise without a lib,
+   it still works — it just won't have a picture.
+
    Do not delete the commas between items or the quote marks —
    everything else is safe to change.
    ============================================================ */
@@ -52,13 +56,13 @@ const PROGRAM = {
     title: "Warm-Up",
     duration: "~8 min, every session",
     exercises: [
-      { name: "Easy bike or row", detail: "3–4 min, easy pace", note: "Just raise your heart rate, nothing hard yet." },
-      { name: "Cat–Cow", detail: "10 slow reps", note: "" },
-      { name: "90/90 Hip Switches", detail: "6 reps per side", note: "Move slow and controlled — stay pain-free." },
-      { name: "World's Greatest Stretch", detail: "5 reps per side", note: "" },
-      { name: "Glute Bridge", detail: "15 reps", note: "Wake the glutes up before anything hip-dominant." },
-      { name: "Band Lateral Walk", detail: "10 steps each direction", note: "Light band, stay low." },
-      { name: "Bird Dog", detail: "8 reps per side", note: "" }
+      { lib: "bike", name: "Easy bike or row", detail: "3–4 min, easy pace", note: "Just raise your heart rate, nothing hard yet." },
+      { lib: "cat-cow", name: "Cat–Cow", detail: "10 slow reps", note: "" },
+      { lib: "hip-90-90", name: "90/90 Hip Switches", detail: "6 reps per side", note: "Move slow and controlled — stay pain-free." },
+      { lib: "worlds-greatest", name: "World's Greatest Stretch", detail: "5 reps per side", note: "" },
+      { lib: "glute-bridge", name: "Glute Bridge", detail: "15 reps", note: "Wake the glutes up before anything hip-dominant." },
+      { lib: "band-lateral-walk", name: "Band Lateral Walk", detail: "10 steps each direction", note: "Light band, stay low." },
+      { lib: "bird-dog", name: "Bird Dog", detail: "8 reps per side", note: "" }
     ]
   },
 
@@ -67,12 +71,12 @@ const PROGRAM = {
     title: "Cool-Down",
     duration: "~8–10 min, every session",
     exercises: [
-      { name: "Kneeling Hip Flexor Stretch", detail: "45 sec per side", note: "Couch-stretch style — this is the important one for you." },
-      { name: "Standing Quad Stretch", detail: "30 sec per side", note: "" },
-      { name: "Supine Figure-4 Stretch", detail: "30–45 sec per side", note: "Gentle only — back off if it aggravates anything." },
-      { name: "Hamstring Stretch", detail: "30 sec per side", note: "Seated or standing, whichever feels better today." },
-      { name: "Child's Pose with Side Reach", detail: "30 sec per side", note: "" },
-      { name: "Diaphragmatic Breathing", detail: "1 min", note: "Slow nasal breathing, let the hip flexors let go." }
+      { lib: "kneeling-hip-flexor", name: "Kneeling Hip Flexor Stretch", detail: "45 sec per side", note: "Couch-stretch style — this is the important one for you." },
+      { lib: "standing-quad", name: "Standing Quad Stretch", detail: "30 sec per side", note: "" },
+      { lib: "figure-4", name: "Supine Figure-4 Stretch", detail: "30–45 sec per side", note: "Gentle only — back off if it aggravates anything." },
+      { lib: "hamstring-stretch", name: "Hamstring Stretch", detail: "30 sec per side", note: "Seated or standing, whichever feels better today." },
+      { lib: "childs-pose", name: "Child's Pose with Side Reach", detail: "30 sec per side", note: "" },
+      { lib: "breathing", name: "Diaphragmatic Breathing", detail: "1 min", note: "Slow nasal breathing, let the hip flexors let go." }
     ]
   },
 
@@ -84,13 +88,13 @@ const PROGRAM = {
       focus: "Posterior Chain & Glutes",
       icon: "hip",
       exercises: [
-        { name: "Barbell Hip Thrust", sets: 4, reps: "10–12", rest: "90s", note: "" },
-        { name: "Back Squat", sets: 3, reps: "8–10", rest: "90s", note: "Only as deep as feels pain-free today." },
-        { name: "Single-Leg Romanian Deadlift", sets: 3, reps: "8 / side", rest: "60s", note: "Left leg: keep the hip square, resist rotating out." },
-        { name: "Chest-Supported Row", sets: 3, reps: "10–12", rest: "60s", note: "" },
-        { name: "Cable Pull-Through", sets: 3, reps: "12", rest: "60s", note: "" },
-        { name: "Weighted Side-Lying Clamshell", sets: 3, reps: "12 / side", rest: "45s", note: "Extra focus on the left hip." },
-        { name: "Plank", sets: 3, reps: "30–45s", rest: "45s", note: "" }
+        { lib: "hip-thrust", name: "Barbell Hip Thrust", sets: 4, reps: "10–12", rest: "90s", note: "" },
+        { lib: "back-squat", name: "Back Squat", sets: 3, reps: "8–10", rest: "90s", note: "Only as deep as feels pain-free today." },
+        { lib: "sl-rdl", name: "Single-Leg Romanian Deadlift", sets: 3, reps: "8 / side", rest: "60s", note: "Left leg: keep the hip square, resist rotating out." },
+        { lib: "chest-supported-row", name: "Chest-Supported Row", sets: 3, reps: "10–12", rest: "60s", note: "" },
+        { lib: "cable-pull-through", name: "Cable Pull-Through", sets: 3, reps: "12", rest: "60s", note: "" },
+        { lib: "clamshell", name: "Weighted Side-Lying Clamshell", sets: 3, reps: "12 / side", rest: "45s", note: "Extra focus on the left hip." },
+        { lib: "plank", name: "Plank", sets: 3, reps: "30–45s", rest: "45s", note: "" }
       ]
     },
     {
@@ -99,13 +103,13 @@ const PROGRAM = {
       focus: "Upper Body & Core Stability",
       icon: "arm",
       exercises: [
-        { name: "Dumbbell Bench Press", sets: 4, reps: "8–10", rest: "90s", note: "Flat or incline." },
-        { name: "Lat Pulldown", sets: 3, reps: "10–12", rest: "60s", note: "" },
-        { name: "Seated Cable Row", sets: 3, reps: "10–12", rest: "60s", note: "" },
-        { name: "Standing Dumbbell Shoulder Press", sets: 3, reps: "8–10", rest: "90s", note: "" },
-        { name: "Suitcase Carry", sets: 3, reps: "20–30m / side", rest: "60s", note: "Heavy dumbbell, one side — resist leaning." },
-        { name: "Cable Pallof Press", sets: 3, reps: "10 / side", rest: "45s", note: "" },
-        { name: "Dead Bug", sets: 3, reps: "10 / side", rest: "45s", note: "" }
+        { lib: "db-bench", name: "Dumbbell Bench Press", sets: 4, reps: "8–10", rest: "90s", note: "Flat or incline." },
+        { lib: "lat-pulldown", name: "Lat Pulldown", sets: 3, reps: "10–12", rest: "60s", note: "" },
+        { lib: "seated-cable-row", name: "Seated Cable Row", sets: 3, reps: "10–12", rest: "60s", note: "" },
+        { lib: "db-shoulder-press", name: "Standing Dumbbell Shoulder Press", sets: 3, reps: "8–10", rest: "90s", note: "" },
+        { lib: "suitcase-carry", name: "Suitcase Carry", sets: 3, reps: "20–30m / side", rest: "60s", note: "Heavy dumbbell, one side — resist leaning." },
+        { lib: "pallof-press", name: "Cable Pallof Press", sets: 3, reps: "10 / side", rest: "45s", note: "" },
+        { lib: "dead-bug", name: "Dead Bug", sets: 3, reps: "10 / side", rest: "45s", note: "" }
       ]
     },
     {
@@ -114,13 +118,13 @@ const PROGRAM = {
       focus: "Lower Body & Balance",
       icon: "balance",
       exercises: [
-        { name: "Bulgarian Split Squat", sets: 3, reps: "8–10 / side", rest: "90s", note: "Left leg: watch the knee doesn't drift outward." },
-        { name: "Leg Press", sets: 3, reps: "10–12", rest: "90s", note: "Controlled depth, no pain at the bottom." },
-        { name: "Single-Leg Glute Bridge", sets: 3, reps: "10 / side", rest: "60s", note: "" },
-        { name: "Standing Cable Hip Internal Rotation", sets: 3, reps: "12 / side", rest: "45s", note: "This one is directly for you — especially the left." },
-        { name: "Standing Cable Hip Abduction", sets: 3, reps: "12 / side", rest: "45s", note: "" },
-        { name: "Half-Kneeling Single-Arm Cable Row", sets: 3, reps: "10 / side", rest: "60s", note: "" },
-        { name: "Side Plank with Hip Abduction", sets: 3, reps: "8 / side", rest: "45s", note: "" }
+        { lib: "bulgarian-split-squat", name: "Bulgarian Split Squat", sets: 3, reps: "8–10 / side", rest: "90s", note: "Left leg: watch the knee doesn't drift outward." },
+        { lib: "leg-press", name: "Leg Press", sets: 3, reps: "10–12", rest: "90s", note: "Controlled depth, no pain at the bottom." },
+        { lib: "sl-glute-bridge", name: "Single-Leg Glute Bridge", sets: 3, reps: "10 / side", rest: "60s", note: "" },
+        { lib: "cable-hip-ir", name: "Standing Cable Hip Internal Rotation", sets: 3, reps: "12 / side", rest: "45s", note: "This one is directly for you — especially the left." },
+        { lib: "cable-hip-abduction", name: "Standing Cable Hip Abduction", sets: 3, reps: "12 / side", rest: "45s", note: "" },
+        { lib: "half-kneeling-row", name: "Half-Kneeling Single-Arm Cable Row", sets: 3, reps: "10 / side", rest: "60s", note: "" },
+        { lib: "side-plank-abduction", name: "Side Plank with Hip Abduction", sets: 3, reps: "8 / side", rest: "45s", note: "" }
       ]
     }
   ]
